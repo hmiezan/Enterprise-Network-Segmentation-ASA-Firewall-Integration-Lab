@@ -55,6 +55,7 @@ This lab mirrors real‑world enterprise architectures and showcases advanced tr
 
 *Ref 1: Network Diagram*
 
+<img width="829" height="793" alt="Public" src="https://github.com/user-attachments/assets/29375586-682b-4241-aba4-e4fd664feb6c" />
 
 
 
