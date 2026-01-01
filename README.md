@@ -4,7 +4,7 @@
 
 This project had for  the design, configuration, and troubleshooting of a multi‑VLAN enterprise network using:
 • 	Cisco ASA Firewall (core router & security boundary)
-• 	Aruba 2530 Switch (Layer 2 access switching)
+• 	Layer 2 access switching
 • 	Windows endpoint (client device)
 • 	ISP uplink (external connectivity)
 The goal was to build a realistic enterprise environment with:
@@ -13,7 +13,7 @@ The goal was to build a realistic enterprise environment with:
 • 	Management VLAN
 • 	User VLANs
 • 	Server VLAN
-• 	Wi‑Fi integration
+• 	Wi‑Fi integration (future)
 • 	NAT to the Internet
 • 	End‑to‑end troubleshooting and validation
 This lab mirrors real‑world enterprise architectures and showcases advanced troubleshooting, routing logic, and firewall policy design
