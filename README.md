@@ -9,14 +9,14 @@ This project had for  the design, configuration, and troubleshooting of a multi�
 • 	ISP uplink (external connectivity)
 The goal was to build a realistic enterprise environment with:
 • 	Inter‑VLAN routing
-• 	Firewall segmentation
-• 	Management VLAN
-• 	User VLANs
-• 	Server VLAN
-• 	Wi‑Fi integration (future)
-• 	NAT to the Internet
+• Active Directory domain services
+• SIEM and security monitoring
+• Virtualized infrastructure (Proxmox)
+• Segmented Wi‑Fi networks
+• Administrative access with least‑privilege
+• Firewall‑centric routing and inspection (Cisco ASA)
 • 	End‑to‑end troubleshooting and validation
-This lab mirrors real‑world enterprise architectures and showcases advanced troubleshooting, routing logic, and firewall policy design
+This environment is designed to simulate a real SOC‑ready infrastructure while supporting hands‑on cybersecurity, networking, and systems administration practice.
 
 ### Skills Learned
 
@@ -29,18 +29,43 @@ This lab mirrors real‑world enterprise architectures and showcases advanced tr
 - DHCP design
   
 **Firewall & Security
-- Cisco ASA configuration
-- NAT (PAT)
-- Security levels
-- Same-security traffic rules
-- ACL design
-- Network isolation (Wi‑Fi, servers, users)
-  
-**Professional Skills
-- Documentation
-- Enterprise architecture thinking
-- Clean, scalable design
+- ASA performs all inter‑VLAN routing
+- ACLs enforce strict east‑west traffic control
+- Admin VLAN  is the only network allowed to manage the ASA
+- Management VLAN is reserved for infrastructure devices
+- Server VLAN  hosts all critical services and logs
 
+This ensures:
+- Only the admin workstation can reach management networks
+- Other devices in VLAN200 cannot access internal subnets
+- Internet access remains available
+
+  
+**Proxmox Virtualization Layer
+
+Design Goals
+- Isolate hypervisor management from VM traffic
+- Provide clean L2 networks for AD, SIEM, and lab workloads
+- Support realistic enterprise segmentation
+  
+Implementation
+- vmbr0 → Management (xxx.0/24)
+- vmbr1 → Server/VM Network (xxxx/24)
+- No IP assigned to VM bridge (vmbr1) to keep Proxmox isolated
+- ASA provides gateway + routing for all VM networks
+
+ Security Monitoring (SIEM) Capabilities
+- Collects logs from:
+- Windows Server (AD DS)
+- Proxmox host
+- Firewall (ASA)
+- Endpoints
+- Supports:
+- Syslog ingestion
+- Windows Event Forwarding
+- Network security monitoring
+- Alerting and correlation
+This creates a realistic SOC environment for detection engineering and incident response practice.
 
 ### Tools Used
 - Cisco ASA CLI to configure the device and create rules and Vlans
