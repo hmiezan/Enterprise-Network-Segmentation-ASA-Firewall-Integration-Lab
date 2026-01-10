@@ -55,12 +55,12 @@ Implementation
 - ASA provides gateway + routing for all VM networks
 
  Security Monitoring (SIEM) Capabilities
-- Collects logs from:
+Collects logs from:
 - Windows Server (AD DS)
 - Proxmox host
 - Firewall (ASA)
 - Endpoints
-- Supports:
+ Supports:
 - Syslog ingestion
 - Windows Event Forwarding
 - Network security monitoring
@@ -69,7 +69,7 @@ This creates a realistic SOC environment for detection engineering and incident 
 
 ### Tools Used
 - Cisco ASA CLI to configure the device and create rules and Vlans
-- Aruba CLI to configure the device and create rules and tagged ports
+- L2 Switch CLI to configure the device and create rules and tagged ports
 - Windows CMD to test connectivies between devices
 - Packet-tracer to troubleshoot dropping packets
 - ARP inspection
