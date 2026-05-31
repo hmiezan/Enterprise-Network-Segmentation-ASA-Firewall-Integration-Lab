@@ -80,7 +80,8 @@ This creates a realistic SOC environment for detection engineering and incident 
 
 *Ref 1: Network Diagram*
 
-<img width="829" height="793" alt="Public" src="https://github.com/user-attachments/assets/29375586-682b-4241-aba4-e4fd664feb6c" />
+<img width="605" height="478" alt="Digram for Port Folio" src="https://github.com/user-attachments/assets/683f8721-1ba8-416e-9fa2-197ef1451336" />
+
 
 
 *Ref 2:L2 Switch as Pure Layer 2
