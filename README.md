@@ -60,37 +60,65 @@ communications are permitted or denied.
 |200      | users Workstations           |
 
 ### Cisco ASA Configuration
-- VLAN subinterfaces
-- 802.1Q trunking
-- Inter-VLAN routing
-- Access Control Lists
-- Firewall inspection
-- Management access restrictions
+The Cisco ASA serves as the central routing and security enforcement point for the lab environment.
+
+The firewall was configured to provide:
+
+- VLAN subinterfaces: Logical interfaces supporting segmented networks.
+- 802.1Q trunking: Connectivity between the Cisco ASA and Cisco switch stack, using native VLAN 99.
+- Inter-VLAN routing: Centralized routing between VLANs 90, 99, 170, and 200.
+- Access Control Lists: Rules controlling authorized communication between network segments.
+- Firewall inspection: Stateful inspection of permitted traffic.
+- Management restrictions: Administrative access restricted to authorized systems.
+
+Technical validation:
+Commands used to investigate and verify the configuration:
+- show interface ip brief
+- show route
+- show access-list
+- show running-config access-group
+- packet-tracer input <interface> tcp <source-ip> X.X.X.X <destination-ip> 443
 
 ### Cisco Switch Stack
-- Layer 2 switching
-- VLAN configuration
-- Trunk ports
-- Access ports
-- Switch stack management
-- Connectivity verification
+The Cisco switch stack provides Layer 2 connectivity between the Cisco ASA firewall, Proxmox virtualization environment, physical servers, and user workstations.
+The switching infrastructure supports:
+
+- VLAN configuration: Logical separation of network segments.
+- 802.1Q trunking: Transporting multiple VLANs between network devices.
+- Access ports: Assigning endpoint devices to designated VLANs.
+- Native VLAN: VLAN 99 configured on the ASA uplink.
+- Switch stack management: Centralized management of the stacked switches.
+- Connectivity validation: Verification of VLAN membership and trunk operation.
+
+Technical validation:
+- show vlan brief
+- show interfaces trunk
+- show interfaces status
+- show switch
+- show mac address-table
 
 ## Firewall & Security Policies
 
-The Cisco ASA acts as the central security
-enforcement point for inter-VLAN communication.
+The network architecture follows a security-focused design in which communication between VLANs is controlled by Cisco ASA firewall policies.
 
-Implemented security controls include:
+Security controls include:
 
-- Firewall-controlled inter-VLAN routing
-- Access Control Lists (ACLs)
-- Restricted administrative access
-- Segmentation between user and server networks
-- Isolation of security testing environments
-- Controlled access to infrastructure management
+- Network segmentation :	Separate systems according to their functions
+- Firewall ACLs: Restrict unauthorized inter-VLAN communication
+- Management restrictions :	Limit administrative access
+- Server network protection :	Control access to critical infrastructure
+- Security testing isolation : Restrict communication from the Kali testing environment
+- Traffic inspection	: Monitor and control permitted connections
 
-These controls reduce unauthorized access
-and limit potential lateral movement.
+Zero Trust Alignment
+
+These controls support three important security principles:
+
+- Least Privilege: Permit only necessary network communication.
+- Assume Breach: Limit lateral movement between network segments.
+- Verify Explicitly: Support controlled access, with identity verification provided by complementary authentication systems.
+
+
 
 ## Security Validation
 
