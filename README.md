@@ -150,7 +150,19 @@ This ensures:
 - VLAN and trunk verification
 
 
-*Ref 1: Network Diagram*
+### Lessons Learned
+
+This project gave me valuable hands-on experience in network
+segmentation, Cisco ASA firewall configuration, and troubleshooting.
+
+One of my biggest challenges was understanding how Layer 2
+switching and Layer 3 routing work together. I learned how
+to properly configure VLAN trunking, resolve routing conflicts,
+and use firewall ACLs to control communication between networks.
+
+More importantly, this lab helped me develop a stronger
+security mindset by applying Zero Trust principles such as
+least privilege, network isolation, and controlled access.
 
 
 
